@@ -6,6 +6,8 @@ The package targets Unity 2022.3. During development, use it in the shared Unity
 
 The initial package version is `0.0.1`.
 
+The package has no dependencies. It contains models, textures, materials, shaders, prefabs and sounds only: no scripts, no VRChat SDK components and no TextMesh Pro assets. Anything that needs those belongs in `org.vvbc.core`, which depends on this package.
+
 ## Getting the development project
 
 Clone VVBC and its package submodules together:
