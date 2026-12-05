@@ -1,0 +1,294 @@
+fileFormatVersion: 2
+guid: 15307fe425d09294aa62f4ea424ce902
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_BackScreenDisplay
+    second: {fileID: 2100000, guid: 2536c2e8e2c4ece4bbf08d3893ac6708, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_BackScreenHandrail
+    second: {fileID: 2100000, guid: 4a0c0a8795499384aab9a39d75762c5f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_BackScreenOpeningBlack
+    second: {fileID: 2100000, guid: 3461b3eb502781a47a4213cbe3869ce1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_Base
+    second: {fileID: 2100000, guid: 97e51dcc3b9c36e4f83495fb5d3e91e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_CameraWellFloor
+    second: {fileID: 2100000, guid: 14eaaedac356d1140a867ba703741ec4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DomeConcrete
+    second: {fileID: 2100000, guid: 84a4ab9457839d64e934483844f02248, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DomeExitLight
+    second: {fileID: 2100000, guid: baded2e3f4bf84a429d6b285b85834e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DomeFascia
+    second: {fileID: 2100000, guid: 912efcca4f523794aa57a31e47a94d2b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DomeFloodlight
+    second: {fileID: 2100000, guid: 81e9fa1ed098e9c408627d71bb734055, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DomeFoulPole
+    second: {fileID: 2100000, guid: d93f7d4d5cf5c644bbfaab7989980823, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DomeMembrane
+    second: {fileID: 2100000, guid: 9b29826936f291245804f511b6f7e331, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DomeRecess
+    second: {fileID: 2100000, guid: c878bbf6bea065745b0f23c794f54546, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DomeSteel
+    second: {fileID: 2100000, guid: f502e317215467a46ab56988859d51be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DugoutChainLink
+    second: {fileID: 2100000, guid: 7e18eee64ba63ac418cdedd9b84bc549, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DugoutConcrete
+    second: {fileID: 2100000, guid: 4a273e17dc95ea24d88e6f20e497b78d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DugoutSeat
+    second: {fileID: 2100000, guid: e958bee35c4206f4f97761f783afea7c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DugoutTelephonePanel
+    second: {fileID: 2100000, guid: 7a2f714bdd3e6914f9397ebf09f7be09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_DugoutUpholstery
+    second: {fileID: 2100000, guid: b6655f5a72cd73f4fbfd0ebf9b5c7775, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_FieldTurf
+    second: {fileID: 2100000, guid: e25b86b9b9f3f5f42872849a953fd57a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_FoulPoleWing
+    second: {fileID: 2100000, guid: 60afa3f024bb41642b95b4928a8e1933, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_InfieldSoil
+    second: {fileID: 2100000, guid: f9f4b6e85321ea741b3ddbf2c849bd0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_Lines
+    second: {fileID: 2100000, guid: 28ef68dbe37a4274e90d91c2578cf88f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_NBTS210_CoatedSteel
+    second: {fileID: 2100000, guid: 005570dfb4e45824d940a814d4eb5c29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_NBTS210_PVC
+    second: {fileID: 2100000, guid: 641b9dfcf5dccb245b66b1042b151a89, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_NBTS210_ShelfGrid
+    second: {fileID: 2100000, guid: 9c740fcb476d5174ea6df6d9bd061f92, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_NBTS210_TubeDeck
+    second: {fileID: 2100000, guid: 122dfc75d990a3341a5c7dfd78078f37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_NBTS210_TubeInterior
+    second: {fileID: 2100000, guid: 28ede67d0fd935748be7a67fba42def2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_OutfieldNet
+    second: {fileID: 2100000, guid: 9b2145ec629b3f64cb656d99f2f9673b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_OutfieldNetFrame
+    second: {fileID: 2100000, guid: 224d0131892b2664f886c2f2c0c92d0e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_OutfieldNetTopRail
+    second: {fileID: 2100000, guid: 8ec97c8ccec41824d929eb461923a0db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_OutfieldWall
+    second: {fileID: 2100000, guid: f67a328ed09559c49b467f1983013b61, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_OutfieldWall.001
+    second: {fileID: 2100000, guid: f67a328ed09559c49b467f1983013b61, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_StadiumSeating
+    second: {fileID: 2100000, guid: 2aaefaca9cd949a43ba37a9bfdf0c06a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_StandConcrete
+    second: {fileID: 2100000, guid: 344574d1977e3ec4e89e16e227b65ede, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_StepInsert
+    second: {fileID: 2100000, guid: 8d6579c5b5e1fca48a2c1ede48c33368, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MT_TelephoneShell
+    second: {fileID: 2100000, guid: 5847ba14294021045990f862981e320b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pitching Plate _ white rubber
+    second: {fileID: 2100000, guid: 2a6ab7f8de3833b489378c7c07a9073a, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 1
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 4
+    secondaryUVMinObjectScale: 0.375
+    secondaryUVPackMargin: 8
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 2
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
