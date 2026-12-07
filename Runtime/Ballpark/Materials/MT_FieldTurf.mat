@@ -356,7 +356,7 @@ Material:
     - _RippleSpeed: 18
     - _RippleStrength: 1
     - _RoughnessChannel: 1
-    - _RoughnessStrength: 1
+    - _RoughnessStrength: 0.9
     - _SSREdgeFade: 0.1
     - _SSRHeight: 0.2
     - _SSRSteps: 20
@@ -366,7 +366,7 @@ Material:
     - _SampleMetallic: 0
     - _SampleNormal: 1
     - _SampleOcclusion: 0
-    - _SampleRoughness: 1
+    - _SampleRoughness: 0
     - _SampleSpecular: 0
     - _Saturation: 1
     - _SaturationDet: 1
