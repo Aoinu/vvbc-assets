@@ -16,7 +16,6 @@ Material:
   - _LIGHTVOLUMES_ON
   m_InvalidKeywords:
   - _NORMALMAP_ON
-  - _REFLECTIONS_ON
   - _SPECULAR_HIGHLIGHTS_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -346,8 +345,8 @@ Material:
     - _RainThresholdSize: 0.01
     - _RainToggle: 0
     - _RealtimeSpecularOcclusionStrength: 0
-    - _ReflectionStrength: 1
-    - _ReflectionsToggle: 1
+    - _ReflectionStrength: 0.2
+    - _ReflectionsToggle: 0
     - _RippleDensity: 0.3
     - _RippleHorizonAdjustment: 0
     - _RippleHorizonAdjustmentDistance: 0.7
