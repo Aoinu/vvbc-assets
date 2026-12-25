@@ -4,7 +4,7 @@
 
 #define SLOT_ROW 8
 #define SLOT_PITCH 1.38743
-#define SLOT_DEPTH 0.96001
+#define SLOT_DEPTH 0.98274
 #define SLOT_RISE 0.49250
 #define SLOT_QUANTUM 8192
 #define CLIP_ROWS 65

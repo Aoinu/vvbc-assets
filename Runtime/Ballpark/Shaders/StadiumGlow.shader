@@ -1,4 +1,5 @@
 // Soft light sprites in front of the floodlights. The mesh holds one quad per sprite, UV1 = corner offset in metres.
+// Drawn before all other see-through things: the menu and the signs write no depth, so sprites drawn after them would shine through them.
 Shader "VVBC/Stadium/Glow"
 {
     Properties
@@ -9,7 +10,7 @@ Shader "VVBC/Stadium/Glow"
     }
     SubShader
     {
-        Tags { "RenderType" = "Transparent" "Queue" = "Transparent+20" "IgnoreProjector" = "True" "DisableBatching" = "True" }
+        Tags { "RenderType" = "Transparent" "Queue" = "Transparent-40" "IgnoreProjector" = "True" "DisableBatching" = "True" }
         Pass
         {
             Blend One One ZWrite Off Cull Off
