@@ -32,8 +32,8 @@ Material:
     - _AlphaClip: 0
     - _Cull: 2
     - _Dst: 0
-    - _Emission: 1.25
-    - _Gloss: 0.25
+    - _Emission: 1
+    - _Gloss: 0
     - _Offset: 0
     - _Src: 1
     - _Steps: 0
