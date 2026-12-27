@@ -6,11 +6,12 @@
 
 #include "StadiumCrowdData.cginc"
 #include "StadiumCommon.cginc"
+#include "StadiumTeamColors.cginc"
 
 sampler2D _MainTex;
 Texture2D<float4> _BoneTex;
 SamplerState sampler_CrowdLinearClamp;
-half4 _HomeColor, _HomeColor2, _VisitorColor, _VisitorColor2;
+half4 _HomeColor, _HomeColor2, _HomeDark, _HomeDark2, _VisitorColor, _VisitorColor2, _VisitorDark, _VisitorDark2; // only while the world has not handed out the colours of the teams
 float _Occupancy, _Excitement, _Tempo;
 half _Brightness;
 float _UdonStadiumExcitement; // optional global, set with VRCShader.SetGlobalFloat
@@ -107,9 +108,21 @@ int Pick(float seed, int count) { return (int)(Hash1(seed) * (count - 0.001)); }
 // Colours of a surface and how its picture is used
 struct Dress { int paint, picture, print, digits; half3 a, b, fill, edge; bool dyed; }; // dyed: the cloth of the shirt has the first colour, otherwise it is white
 
-half3 Ink(int code, half3 a, half3 b)
+// The clothes of a team: cloth in its main colour, what stands on it, dark cloth, what stands on that.
+struct Wear { half3 cloth, on, dark, ondark; bool bright; }; // bright: dark letters on the cloth (a yellow, orange, sky or white team)
+
+Wear TeamWear(bool home)
 {
-    return code == 0 ? a : code == 1 ? b : code == 2 ? (half3)WHITE_INK : code == 3 ? (half3)BLACK_INK : a * (code == 4 ? (half3)DARK_INK : (half3)DEEP_INK);
+    Wear w; int t = home ? 1 : 0;
+    w.cloth = StadiumTeamColor(t, TEAM_CLOTH, home ? _HomeColor.rgb : _VisitorColor.rgb); w.on = StadiumTeamColor(t, TEAM_ON_CLOTH, home ? _HomeColor2.rgb : _VisitorColor2.rgb);
+    w.dark = StadiumTeamColor(t, TEAM_DARK_CLOTH, home ? _HomeDark.rgb : _VisitorDark.rgb); w.ondark = StadiumTeamColor(t, TEAM_ON_DARK_CLOTH, home ? _HomeDark2.rgb : _VisitorDark2.rgb);
+    w.bright = dot(w.on, half3(0.3, 0.59, 0.11)) < 0.2; return w;
+}
+
+// 5: letters on white, 6: their outline
+half3 Ink(int code, Wear w)
+{
+    return code == 0 || code == 6 ? w.cloth : code == 1 ? w.on : code == 2 ? (half3)WHITE_INK : code == 3 ? w.dark : code == 4 ? w.ondark : w.bright ? w.dark : w.cloth;
 }
 
 // Hair, eyes and clothes depend on the seat; skin, trousers, socks and shoes belong to the person.
@@ -119,7 +132,7 @@ Dress Colours(SlotData s, Person q, int kind, int picture)
     int side = (int)(s.team + 0.5), skin = q.look % 8, eyes = q.look / 64 % 4, bottom = q.look / 256 % 16, wardrobe = eyes == 2 ? 16 : 0; // side: 0 no team, 1 home, 2 visitors
     int hair = q.look / 8 % 8 * 16 + Pick(q.cap ? q.id * 1.73 + 4 : s.hue * 173.3 + 4, 16);
     int c = Pick(s.hue * 13.1 + 1, 16); half3 cloth = kCloth[wardrobe + c], cloth2 = kCloth[wardrobe + (c + 1 + Pick(s.hue * 91.9 + 3, 15)) % 16];
-    half3 team = side == 0 ? kAccent[Pick(s.hue * 29.7 + 5, 8)] : side == 1 ? _HomeColor.rgb : _VisitorColor.rgb, second = side == 0 ? cloth2 : side == 1 ? _HomeColor2.rgb : _VisitorColor2.rgb;
+    Wear w = TeamWear(side == 1); half3 team = side == 0 ? kAccent[Pick(s.hue * 29.7 + 5, 8)] : w.cloth, second = side == 0 ? cloth2 : w.on;
     if (kind == KIND_FACE) { d.a = kSkin[skin]; d.b = kEyes[eyes * 8 + Pick(s.hue * 211.1 + 9, 8)]; }
     else if (kind == KIND_LEGS) { d.a = kSkin[skin]; d.b = kSocks[q.look / 524288 % 8]; }
     else if (kind == KIND_HAIR) { d.paint = PAINT_HAIR; d.a = kHair[hair]; d.b = kHairShine[hair]; }
@@ -127,17 +140,17 @@ Dress Colours(SlotData s, Person q, int kind, int picture)
     else if (kind == KIND_ACCENT) d.a = kAccent[q.look / 4096 % 16];
     else if (kind == KIND_SHOES) d.a = kShoes[q.look / 65536 % 8];
     else if (kind == KIND_TEAM) { d.a = team; d.b = second; }
-    else if (kind == KIND_TWIN) { d.a = team; d.b = second; d.picture += (side + 2) % 3; }
-    else if (kind == KIND_CAP || kind == KIND_MARK) // the home team wears black caps, the visitors caps in their first colour
+    else if (kind == KIND_TWIN) { d.a = team; d.b = second; d.picture += side == 0; }
+    else if (kind == KIND_CAP || kind == KIND_MARK) // caps in the main colour, on their front a white ball with seams in the colour of the cap; on a bright cap the seams and a rim are dark
     {
-        d.a = side == 0 ? cloth : side == 1 ? second : team; d.b = side == 1 || side == 0 ? team : second;
-        if (kind == KIND_MARK) { d.paint = PAINT_MARK; d.picture += (side + 2) % 3; }
+        d.a = side == 0 ? cloth : team; d.b = side == 0 ? team : second;
+        if (kind == KIND_MARK) { bool pale = side == 0 ? dot(cloth, half3(0.3, 0.59, 0.11)) > 0.25 : w.bright; d.paint = PAINT_MARK; d.b = pale ? (half3)BLACK_INK : d.a; d.edge = d.b; }
     }
     else if (kind == KIND_SHIRT && side > 0)
     {
-        float r = Hash1(s.hue * 41.3 + 8); int k = side * 5 - 5; k += (r > kShirtUpTo[k]) + (r > kShirtUpTo[k + 1]) + (r > kShirtUpTo[k + 2]) + (r > kShirtUpTo[k + 3]);
+        float r = Hash1(s.hue * 41.3 + 8); int k = 0; [unroll] for (int j = 0; j < SHIRTS - 1; j++) k += r > kShirtUpTo[j];
         int4 v = kShirt[k]; d.paint = PAINT_PRINT; d.dyed = v.w > 0; d.picture = v.x; d.print = v.y; d.digits = (int)round(s.number);
-        d.a = Ink(v.z % 8, team, second); d.b = Ink(v.z / 8 % 8, team, second); d.fill = Ink(v.z / 64 % 8, team, second); d.edge = Ink(v.z / 512 % 8, team, second);
+        d.a = Ink(v.z % 8, w); d.b = Ink(v.z / 8 % 8, w); d.fill = Ink(v.z / 64 % 8, w); d.edge = Ink(v.z / 512 % 8, w);
     }
     else if (kind == KIND_SHIRT || kind == KIND_TOP)
     {
@@ -226,7 +239,7 @@ half3 Surface(v2f i, half4 t, out half2 letters)
     float2 dx = ddx(i.uv.zw), dy = ddy(i.uv.zw); half w = max(fwidth(t.a), 0.04);
     if (paint == PAINT_LINE) c = i.a.rgb;
     else if (paint == PAINT_HAIR) c = t.rgb * lerp(i.b.rgb, i.a.rgb, t.a);
-    else if (paint == PAINT_MARK) { letters = Letter(t.a, w); c = lerp(lerp(i.a.rgb, WHITE_INK, letters.y), i.b.rgb, letters.x); }
+    else if (paint == PAINT_MARK) { letters = Letter(t.a, w); c = lerp(i.a.rgb, i.edge.rgb, saturate((t.a - 0.10) / w + 0.5)); c = lerp(lerp(c, WHITE_INK, letters.y), i.b.rgb, letters.x); } // rim, ball, seams
     else
     {
         c = Tint(t, i.a.rgb, i.b.rgb);

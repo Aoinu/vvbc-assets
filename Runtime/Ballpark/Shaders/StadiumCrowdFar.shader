@@ -8,10 +8,15 @@ Shader "VVBC/Stadium/Crowd Far"
         [NoScaleOffset] _BoneTex ("Movements", 2D) = "black" {}
         [NoScaleOffset] _SlotTex ("Seats of the people", 2D) = "black" {}
         _Occupancy ("Occupied share (up to 0.9)", Range(0, 0.9)) = 0.82
-        _HomeColor ("Home team colour", Color) = (0.955, 0.45, 0.12, 1)
-        _HomeColor2 ("Home team second colour", Color) = (0.20, 0.185, 0.215, 1)
-        _VisitorColor ("Visitors team colour", Color) = (0.13, 0.31, 0.74, 1)
-        _VisitorColor2 ("Visitors second colour", Color) = (0.955, 0.955, 0.97, 1)
+        [Header(Clothes of the teams while the world has not handed out their colours)]
+        _HomeColor ("Home: cloth", Color) = (0.976, 0.467, 0.035, 1)
+        _HomeColor2 ("Home: on the cloth", Color) = (0.118, 0.106, 0.098, 1)
+        _HomeDark ("Home: dark cloth", Color) = (0.118, 0.106, 0.098, 1)
+        _HomeDark2 ("Home: on the dark cloth", Color) = (0.976, 0.467, 0.035, 1)
+        _VisitorColor ("Visitors: cloth", Color) = (0, 0.208, 0.482, 1)
+        _VisitorColor2 ("Visitors: on the cloth", Color) = (1, 1, 1, 1)
+        _VisitorDark ("Visitors: dark cloth", Color) = (0.059, 0.106, 0.204, 1)
+        _VisitorDark2 ("Visitors: on the dark cloth", Color) = (0.553, 0.722, 1, 1)
         _Brightness ("Brightness", Range(0, 3)) = 1
         [Toggle] _Still ("Do not move", Float) = 0
         _Tempo ("Speed of the movements", Range(0, 2)) = 1
@@ -68,10 +73,10 @@ Shader "VVBC/Stadium/Crowd Far"
                 o.pos = UnityObjectToClipPos(float4(p, 1));
                 float2 c = v.corner; if (aside < 0) c.x = 1 - c.x;
                 o.uv = (float2(slot, (q.id / 64 * 5 + view) * FAR_POSES + pose) + c) * FAR_CELL;
-                o.light = PersonLight(s, 1); if (s.team > 0.5) o.light *= TeamLight(s.team < 1.5 ? _HomeColor.rgb : _VisitorColor.rgb, away, q.id < 64 ? 0.3 : 0.55); o.team = Colours(s, q, KIND_TEAM, 0).a;
+                o.light = PersonLight(s, 1); o.team = Colours(s, q, KIND_TEAM, 0).a; if (s.team > 0.5) o.light *= TeamLight(o.team, away, q.id < 64 ? 0.3 : 0.55);
                 Dress d = Colours(s, q, q.cap ? KIND_CAP : KIND_HAIR, 0); o.hair = q.cap ? d.a : lerp(d.b, d.a, 0.8); // the hair under a cap belongs to the person and is part of the picture
                 d = Colours(s, q, q.shirt ? KIND_SHIRT : KIND_TOP, 0); o.cloth = d.a; o.cloth2 = d.b;
-                if (q.shirt) { o.cloth2 = s.team > 0.5 ? d.fill : d.a; if (!d.dyed) o.cloth = s.team > 0.5 ? (half3)WHITE_INK : lerp(WHITE_INK, d.a, 0.5); }
+                if (q.shirt) { o.cloth2 = s.team > 0.5 && d.dyed ? d.fill : d.a; if (!d.dyed) o.cloth = s.team > 0.5 ? (half3)WHITE_INK : lerp(WHITE_INK, d.a, 0.5); }
                 return o;
             }
 

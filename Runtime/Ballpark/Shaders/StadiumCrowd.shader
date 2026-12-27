@@ -6,10 +6,15 @@ Shader "VVBC/Stadium/Crowd"
         [NoScaleOffset] _MainTex ("Faces, hair and clothes (RGB, A tint code)", 2D) = "white" {}
         [NoScaleOffset] _SlotTex ("Seats of the people", 2D) = "black" {}
         _Occupancy ("Occupied share (up to 0.9)", Range(0, 0.9)) = 0.82
-        _HomeColor ("Home team colour", Color) = (0.955, 0.45, 0.12, 1)
-        _HomeColor2 ("Home team second colour", Color) = (0.20, 0.185, 0.215, 1)
-        _VisitorColor ("Visitors team colour", Color) = (0.13, 0.31, 0.74, 1)
-        _VisitorColor2 ("Visitors second colour", Color) = (0.955, 0.955, 0.97, 1)
+        [Header(Clothes of the teams while the world has not handed out their colours)]
+        _HomeColor ("Home: cloth", Color) = (0.976, 0.467, 0.035, 1)
+        _HomeColor2 ("Home: on the cloth", Color) = (0.118, 0.106, 0.098, 1)
+        _HomeDark ("Home: dark cloth", Color) = (0.118, 0.106, 0.098, 1)
+        _HomeDark2 ("Home: on the dark cloth", Color) = (0.976, 0.467, 0.035, 1)
+        _VisitorColor ("Visitors: cloth", Color) = (0, 0.208, 0.482, 1)
+        _VisitorColor2 ("Visitors: on the cloth", Color) = (1, 1, 1, 1)
+        _VisitorDark ("Visitors: dark cloth", Color) = (0.059, 0.106, 0.204, 1)
+        _VisitorDark2 ("Visitors: on the dark cloth", Color) = (0.553, 0.722, 1, 1)
         _Brightness ("Brightness", Range(0, 3)) = 1
     }
     SubShader

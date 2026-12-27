@@ -71,8 +71,10 @@ half SlotLight(half3 n, half eUp, half eFront)
 // From far away skin and hair wash out the colour of a stand: the light of the fans turns towards the colour of their team, most of all in the stands of the supporters.
 half3 TeamLight(half3 team, float away, half share)
 {
-    half3 c = lerp(half3(1, 1, 1), sqrt(team / max(max(team.r, max(team.g, team.b)), 0.001)), saturate((away - 35) / 65) * share);
-    return c / dot(c, half3(0.3, 0.59, 0.11));
+    // a dark team tints less and takes away some light: otherwise brown turns pink, black grey and dark green turquoise
+    half dark = clamp(sqrt(dot(team, half3(0.3, 0.59, 0.11)) / 0.12), 0.35, 1), k = saturate((away - 35) / 65) * share * (0.4 + 0.6 * dark);
+    half3 c = lerp(half3(1, 1, 1), sqrt(team / max(max(team.r, max(team.g, team.b)), 0.001)), k);
+    return c / dot(c, half3(0.3, 0.59, 0.11)) * lerp(1, dark, k);
 }
 
 half3 ProbeSpecular(float3 r, half roughness)

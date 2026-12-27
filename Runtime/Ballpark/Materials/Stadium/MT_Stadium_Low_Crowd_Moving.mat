@@ -31,10 +31,24 @@ Material:
         m_Texture: {fileID: 2800000, guid: 04d7565dd26c23948be2a817af2d0e2f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SideWearTex:
+        m_Texture: {fileID: 2800000, guid: 0c34dd994b680854e9bd4181c785fdec, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WearTex:
+        m_Texture: {fileID: 2800000, guid: 75f274661cb47c94d90e93afa1127ac4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Brightness: 1.15
     - _Excitement: 0
     - _Motion: 1
-    m_Colors: []
+    m_Colors:
+    - _HomeColor: {r: 0.976, g: 0.46699995, b: 0.035, a: 1}
+    - _HomeColor2: {r: 0.11799998, g: 0.10599997, b: 0.09799997, a: 1}
+    - _HomeDark: {r: 0.11799998, g: 0.10599997, b: 0.09799997, a: 1}
+    - _VisitorColor: {r: 0, g: 0.20799997, b: 0.482, a: 1}
+    - _VisitorColor2: {r: 1, g: 1, b: 1, a: 1}
+    - _VisitorDark: {r: 0.058999978, g: 0.10599997, b: 0.20399997, a: 1}
   m_BuildTextureStacks: []
