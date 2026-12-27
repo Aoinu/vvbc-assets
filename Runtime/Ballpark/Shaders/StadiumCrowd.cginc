@@ -147,6 +147,8 @@ half3 Ink(int code, Wear w)
     return code == 0 || code == 6 ? w.cloth : code == 1 ? w.on : code == 2 ? (half3)WHITE_INK : code == 3 ? w.dark : code == 4 ? w.ondark : w.bright ? w.dark : w.cloth;
 }
 
+half3 StarColour(half3 c, half3 team) { return c.r < 0 ? team : c; } // a character wears it in the cloth of the team
+
 // Hair, eyes and clothes depend on the seat; skin, trousers, socks and shoes belong to the person.
 Dress Colours(SlotData s, Person q, int kind, int picture)
 {
@@ -185,12 +187,12 @@ Dress Colours(SlotData s, Person q, int kind, int picture)
     {
         int k = q.star * STAR_COLOURS;
         if (kind == KIND_FACE) { d.a = kStarColour[k + STAR_SKIN]; d.b = kStarColour[k + STAR_EYES]; }
-        else if (kind == KIND_LEGS) { d.a = kStarColour[k + STAR_SKIN]; d.b = kStarColour[k + STAR_SOCKS]; }
+        else if (kind == KIND_LEGS) { d.a = kStarColour[k + STAR_SKIN]; d.b = StarColour(kStarColour[k + STAR_SOCKS], team); }
         else if (kind == KIND_HAIR) { d.a = kStarColour[k + STAR_HAIR]; d.b = kStarColour[k + STAR_SHINE]; }
         else if (kind == KIND_HAIR2) { d.paint = PAINT_HAIR; d.a = kStarColour[k + STAR_HAIR2]; d.b = kStarColour[k + STAR_SHINE2]; }
-        else if (kind == KIND_BOTTOM) { d.a = kStarColour[k + STAR_BOTTOM]; d.b = kStarColour[k + STAR_BOTTOM2]; }
-        else if (kind == KIND_ACCENT) d.a = kStarColour[k + STAR_ACCENT];
-        else if (kind == KIND_SHOES) d.a = kStarColour[k + STAR_SHOES];
+        else if (kind == KIND_BOTTOM) { d.a = kStarColour[k + STAR_BOTTOM]; d.b = StarColour(kStarColour[k + STAR_BOTTOM2], team); }
+        else if (kind == KIND_ACCENT) d.a = StarColour(kStarColour[k + STAR_ACCENT], team);
+        else if (kind == KIND_SHOES) d.a = StarColour(kStarColour[k + STAR_SHOES], team);
         else if (kind == KIND_LINE_HAIR) d.a = kStarColour[k + STAR_HAIR_LINE];
         else if (kind == KIND_LINE_SKIN) d.a = kStarColour[k + STAR_SKIN_LINE];
     }
