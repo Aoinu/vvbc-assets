@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MT_LedRibbon
-  m_Shader: {fileID: 4800000, guid: 188debd6d2fd4ec4c8f834a688c791df, type: 3}
+  m_Shader: {fileID: 4800000, guid: 80d837aaeeb7409585ffe39872317dc4, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -27,19 +27,17 @@ Material:
         m_Texture: {fileID: 2800000, guid: 46353bbeddee43543904ea3890a6da73, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _WordTex:
+        m_Texture: {fileID: 2800000, guid: 13f45180b36b4e5f8052a48a671e4315, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AlphaClip: 0
-    - _Cull: 2
-    - _Dst: 0
+    - _Band: 0
     - _Emission: 1.3
+    - _EventEmission: 1
     - _Gloss: 0.25
-    - _Offset: -1
-    - _Src: 1
-    - _Steps: 0
-    - _ZWrite: 1
+    - _Scroll: 0.035
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _LedCount: {r: 2048, g: 128, b: 0, a: 0}
-    - _Scroll: {r: 0.035, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
