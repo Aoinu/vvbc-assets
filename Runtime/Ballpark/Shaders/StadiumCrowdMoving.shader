@@ -19,6 +19,7 @@ Shader "VVBC/Stadium/Crowd Moving"
         _Brightness ("Brightness", Range(0, 3)) = 1
         _Tempo ("Speed of the movements", Range(0, 2)) = 1
         _Excitement ("Excitement", Range(0, 1)) = 0
+        [Toggle] _Still ("Do not move (front rows)", Float) = 0
     }
     SubShader
     {
@@ -34,6 +35,7 @@ Shader "VVBC/Stadium/Crowd Moving"
             #pragma multi_compile_instancing
             #include "StadiumCrowd.cginc"
 
+            float _Still;
             struct appdata
             {
                 float4 vertex : POSITION; float3 normal : NORMAL; float2 uv : TEXCOORD0;
@@ -49,11 +51,13 @@ Shader "VVBC/Stadium/Crowd Moving"
                 o.pos = float4(0, 0, -2, 1);
                 Person q = LoadPerson(v.slot.x); int slot = q.id % 64; SlotData s;
                 if (!LoadSlot(slot, s) || s.rank > _Occupancy) return o;
-                int clip; float frame, chance; Movement(s, q, clip, frame, chance);
+                Stand(s, q); int clip; float frame, chance;
+                if (_Still > 0.5 && q.id > 127) { int row = kFrontStill[q.id - 128]; clip = row / CLIP_ROWS; frame = row % CLIP_ROWS; chance = Hash1(q.id * 7.1 + 5); }
+                else Movement(s, q, clip, frame, chance);
                 float3 p = v.vertex.xyz - SlotTemplate(slot), n = v.normal;
                 Skin(v.bones, q.figure, clip * CLIP_ROWS + frame, p, n);
                 float2 face = Expression(clip, chance);
-                if (frac(_Time.y * 0.21 + s.hue * 7) < 0.03 && fmod(face.x, 2) < 0.5) face.x = 1; // blink
+                if (_Still < 0.5 && frac(_Time.y * 0.21 + s.hue * 7) < 0.03 && fmod(face.x, 2) < 0.5) face.x = 1; // blink
                 Finish(s, q, v.slot, v.uv, p, n, face, o);
                 return o;
             }

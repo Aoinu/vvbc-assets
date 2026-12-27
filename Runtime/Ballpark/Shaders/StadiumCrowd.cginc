@@ -39,6 +39,22 @@ float _UdonStadiumExcitement; // optional global, set with VRCShader.SetGlobalFl
 #define KIND_CAP 12
 #define KIND_MARK 13
 #define KIND_LINE_SKIN 14
+#define KIND_HAIR2 15     // second colour of the hair, only characters have one
+
+// Columns of kStarColour
+#define STAR_SKIN 0
+#define STAR_SKIN_LINE 1
+#define STAR_HAIR 2
+#define STAR_SHINE 3
+#define STAR_HAIR_LINE 4
+#define STAR_HAIR2 5
+#define STAR_SHINE2 6
+#define STAR_EYES 7
+#define STAR_BOTTOM 8
+#define STAR_BOTTOM2 9
+#define STAR_ACCENT 10
+#define STAR_SHOES 11
+#define STAR_SOCKS 12
 
 // How the picture of a surface is used
 #define PAINT_TINT 0      // alpha 1: first colour, 0.5: as painted, 0: second colour
@@ -49,7 +65,9 @@ float _UdonStadiumExcitement; // optional global, set with VRCShader.SetGlobalFl
 
 struct Person
 {
-    int id;      // 0-127, the same in every block
+    int id;      // 0-255, the same in every block; from 192 on the people 128-191 (front rows), standing
+    int origin;  // whose hair and far pictures the person has
+    int star;    // number of the character, -1 for everybody else
     int persona; // what the person does
     int figure;  // 0 woman, 1 young man, 2 grown-up man
     int look;    // packed colours
@@ -61,9 +79,13 @@ struct Person
 Person LoadPerson(float slot)
 {
     Person q; q.id = (int)(slot + 0.001); int who = kWho[q.id]; q.look = kLook[q.id];
+    int from = q.id < 128 ? q.id : kFront[q.id - 128]; q.star = from - 1000; q.origin = from; if (q.star < 0) q.star = -1; else q.origin = q.id;
     q.persona = who % 16; q.figure = who / 16 % 4; q.shirt = who / 64 % 2 == 1; q.cap = who >= 128;
     return q;
 }
+
+// The people of the front rows stand in the outfield like the supporters around them.
+void Stand(SlotData s, inout Person q) { if (q.id > 127 && q.id < 192 && s.deck > 3.5) q = LoadPerson(q.id + 64); }
 
 // What a person does now: number of the movement and time inside it (0 to 64). Everything follows from the chance value of the seat, therefore near and far versions agree.
 void Movement(SlotData s, Person q, out int clip, out float frame, out float chance)
@@ -130,7 +152,7 @@ Dress Colours(SlotData s, Person q, int kind, int picture)
 {
     Dress d; d.paint = PAINT_TINT; d.picture = picture; d.print = d.digits = -1; d.a = d.b = d.fill = d.edge = 1; d.dyed = true;
     int side = (int)(s.team + 0.5), skin = q.look % 8, eyes = q.look / 64 % 4, bottom = q.look / 256 % 16, wardrobe = eyes == 2 ? 16 : 0; // side: 0 no team, 1 home, 2 visitors
-    int hair = q.look / 8 % 8 * 16 + Pick(q.cap ? q.id * 1.73 + 4 : s.hue * 173.3 + 4, 16);
+    int hair = q.look / 8 % 8 * 16 + Pick(q.cap ? q.origin * 1.73 + 4 : s.hue * 173.3 + 4, 16);
     int c = Pick(s.hue * 13.1 + 1, 16); half3 cloth = kCloth[wardrobe + c], cloth2 = kCloth[wardrobe + (c + 1 + Pick(s.hue * 91.9 + 3, 15)) % 16];
     Wear w = TeamWear(side == 1); half3 team = side == 0 ? kAccent[Pick(s.hue * 29.7 + 5, 8)] : w.cloth, second = side == 0 ? cloth2 : w.on;
     if (kind == KIND_FACE) { d.a = kSkin[skin]; d.b = kEyes[eyes * 8 + Pick(s.hue * 211.1 + 9, 8)]; }
@@ -149,7 +171,8 @@ Dress Colours(SlotData s, Person q, int kind, int picture)
     else if (kind == KIND_SHIRT && side > 0)
     {
         float r = Hash1(s.hue * 41.3 + 8); int k = 0; [unroll] for (int j = 0; j < SHIRTS - 1; j++) k += r > kShirtUpTo[j];
-        int4 v = kShirt[k]; d.paint = PAINT_PRINT; d.dyed = v.w > 0; d.picture = v.x; d.print = v.y; d.digits = (int)round(s.number);
+        if (q.star >= 0) k = kStar[q.star].x;
+        int4 v = kShirt[k]; d.paint = PAINT_PRINT; d.dyed = v.w > 0; d.picture = v.x; d.print = v.y; d.digits = q.star < 0 ? (int)round(s.number) : kStar[q.star].y;
         d.a = Ink(v.z % 8, w); d.b = Ink(v.z / 8 % 8, w); d.fill = Ink(v.z / 64 % 8, w); d.edge = Ink(v.z / 512 % 8, w);
     }
     else if (kind == KIND_SHIRT || kind == KIND_TOP)
@@ -158,6 +181,19 @@ Dress Colours(SlotData s, Person q, int kind, int picture)
         if (d.picture == PICTURE_TEE) { d.paint = PAINT_PRINT; d.print = kFreePrint[Pick(s.hue * 67.1 + 2, 4)]; d.fill = d.edge = cloth2; }
     }
     else { d.paint = PAINT_LINE; d.a = kind == KIND_LINE_HAIR ? kHairLine[hair] : kind == KIND_LINE_SKIN ? kSkinLine[skin] : (half3)LINE_COLOUR; }
+    if (q.star >= 0) // the colours of a character are its own
+    {
+        int k = q.star * STAR_COLOURS;
+        if (kind == KIND_FACE) { d.a = kStarColour[k + STAR_SKIN]; d.b = kStarColour[k + STAR_EYES]; }
+        else if (kind == KIND_LEGS) { d.a = kStarColour[k + STAR_SKIN]; d.b = kStarColour[k + STAR_SOCKS]; }
+        else if (kind == KIND_HAIR) { d.a = kStarColour[k + STAR_HAIR]; d.b = kStarColour[k + STAR_SHINE]; }
+        else if (kind == KIND_HAIR2) { d.paint = PAINT_HAIR; d.a = kStarColour[k + STAR_HAIR2]; d.b = kStarColour[k + STAR_SHINE2]; }
+        else if (kind == KIND_BOTTOM) { d.a = kStarColour[k + STAR_BOTTOM]; d.b = kStarColour[k + STAR_BOTTOM2]; }
+        else if (kind == KIND_ACCENT) d.a = kStarColour[k + STAR_ACCENT];
+        else if (kind == KIND_SHOES) d.a = kStarColour[k + STAR_SHOES];
+        else if (kind == KIND_LINE_HAIR) d.a = kStarColour[k + STAR_HAIR_LINE];
+        else if (kind == KIND_LINE_SKIN) d.a = kStarColour[k + STAR_SKIN_LINE];
+    }
     return d;
 }
 
@@ -228,7 +264,7 @@ void Finish(SlotData s, Person q, float2 code, float2 uv, float3 p, float3 n, fl
     v = mul(v, (float3x3)unity_ObjectToWorld);
     o.view = float4(RotateYaw(v, float2(-yaw.x, yaw.y)), PersonLight(s, p.y)); o.normal = half4(n, extra / SHADE_UNIT);
     if (picture < FACE_PICTURES) uv.x += (picture < EYE_PICTURES ? face.x : face.y) * 0.25;
-    o.uv = float4(PictureUV(d.picture, uv), uv); o.a = half4(d.a, d.paint); o.b = half4(d.b, kind == KIND_FACE ? 0 : kind == KIND_LEGS ? 3 : kind == KIND_HAIR ? 1 : 2);
+    o.uv = float4(PictureUV(d.picture, uv), uv); o.a = half4(d.a, d.paint); o.b = half4(d.b, kind == KIND_FACE ? 0 : kind == KIND_LEGS ? 3 : kind == KIND_HAIR || kind == KIND_HAIR2 ? 1 : 2);
     o.fill = half4(d.fill, d.print); o.edge = half4(d.edge, d.digits); o.figure = q.figure;
 }
 
