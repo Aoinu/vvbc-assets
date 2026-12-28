@@ -376,10 +376,10 @@ static const half3 kStarColour[208] = {
 
 // soft toon light for skin, hair and cloth: cosine from the shade to the light, colour of the shade, tint at the edge of the form. The light comes from the front, a little from the side; y up, z forwards.
 static const half2 kRange[3] = {
-    half2(-0.300, 0.300), half2(-0.250, 0.550), half2(-0.150, 0.400)
+    half2(-0.200, 0.200), half2(-0.250, 0.550), half2(-0.150, 0.400)
 };
 static const half3 kShade[3] = {
-    half3(0.890, 0.587, 0.530), half3(0.507, 0.434, 0.538), half3(0.554, 0.538, 0.711)
+    half3(0.838, 0.499, 0.434), half3(0.507, 0.434, 0.538), half3(0.554, 0.538, 0.711)
 };
 static const half3 kRim[3] = {
     half3(0.966, 0.604, 0.523), half3(0.604, 0.538, 0.711), half3(0.604, 0.570, 0.711)
