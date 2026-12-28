@@ -4730,6 +4730,34 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[5]
       value: 
       objectReference: {fileID: 2100000, guid: 54a19a4f937e43c758846f80fa43b345, type: 2}
+    - target: {fileID: 5838312200000647062, guid: aef0f72a0b1bc4aa88a4f57d8ad92a1b, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838312200000647062, guid: aef0f72a0b1bc4aa88a4f57d8ad92a1b, type: 3}
+      propertyPath: m_MotionVectors
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838312200000647062, guid: aef0f72a0b1bc4aa88a4f57d8ad92a1b, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838312200000647062, guid: aef0f72a0b1bc4aa88a4f57d8ad92a1b, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838312200000647062, guid: aef0f72a0b1bc4aa88a4f57d8ad92a1b, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838312200000647062, guid: aef0f72a0b1bc4aa88a4f57d8ad92a1b, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 13aa021bdd7072e818c5f97cebda1c85, type: 2}
+    - target: {fileID: 6029209018296276405, guid: aef0f72a0b1bc4aa88a4f57d8ad92a1b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 84
+      objectReference: {fileID: 0}
     - target: {fileID: 6047417584790421984, guid: aef0f72a0b1bc4aa88a4f57d8ad92a1b, type: 3}
       propertyPath: m_CastShadows
       value: 0
