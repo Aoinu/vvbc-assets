@@ -8,6 +8,7 @@
 - `BallparkStadium`: the ten signs of the outfield fence have their own pictures (`MT_OutfieldAd_L1` to `R5`), homages to the signs of a Japanese dome; the two outside the foul poles are twice as high. The six signs of the foul fence (`MT_FoulAd_L1` to `R3`) and the bands on the dugout roofs (`MT_DugoutAd`) have their own pictures too. The distances and the foul lines on the fence take the cream of the signs' letters.
 - `BallparkStadium`: new signs on the outfield wall. The six columns beside the scoreboard are one large sign each (`Stadium_BigAds`, `TX_BigAd_*`); the outer ones keep two signs (`TX_WallAd_*`). The unused `MT_Ad_01`–`16` and `TX_Ad_01`–`16` are removed.
 - `BallparkStadium`: the LED band on the outfield fence shows eight advertisers in turn, eight seconds each over its whole length (`TX_LedFence`, `_Rows` and `_Hold` of `VVBC/Stadium/Led Band`). The band behind home plate has its own still picture (`TX_LedBackstop`).
+- `BallparkStadium`: the sign to the left of the centre screen is Subaru Ginko's (`TX_CenterAd_02`), in the colours of its neighbour.
 - `BallparkStadium`: the band under the balcony is one pale strip (`Stadium_BandWall`) with the names of the advertisers in navy blue (`TX_BandAd_01` to `08`).
 - `BallparkStadium`: sixteen new spectators in the first rows near the field, in all crowd settings.
 - Declare the Mochie shaders (`com.mochie.shaders`) as a VPM dependency. Ballpark and Bullpen materials use them.
