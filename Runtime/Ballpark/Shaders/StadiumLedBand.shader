@@ -11,6 +11,8 @@ Shader "VVBC/Stadium/Led Band"
         _Emission ("Brightness of the usual picture", Range(0, 6)) = 1
         _EventEmission ("Brightness of the events", Range(0, 6)) = 1
         _Scroll ("Usual picture: pictures per second", Float) = 0
+        [IntRange] _Rows ("Usual pictures in the texture, from the top; they take turns", Range(1, 16)) = 1
+        _Hold ("Seconds for each of them", Float) = 8
         _LedCount ("LED dots over the picture (x, y), 0 = none", Vector) = (2048, 128, 0, 0)
         _Gloss ("Reflection of the front", Range(0, 1)) = 0.25
     }
@@ -29,7 +31,7 @@ Shader "VVBC/Stadium/Led Band"
             #include "StadiumCommon.cginc"
             #include "StadiumTeamColors.cginc"
 
-            sampler2D _MainTex, _WordTex; float4 _LedCount; half _Emission, _EventEmission, _Gloss; float _Scroll, _Band;
+            sampler2D _MainTex, _WordTex; float4 _LedCount; half _Emission, _EventEmission, _Gloss; float _Scroll, _Band, _Rows, _Hold;
             // x what (EVENT_*), y when it started (Time.timeSinceLevelLoad = _Time.y), z whose (0 away, 1 home), w > 0: held still w - 1 seconds into it (Editor)
             float4 _UdonStadiumEvent;
 
@@ -205,6 +207,17 @@ Shader "VVBC/Stadium/Led Band"
                 return c;
             }
 
+            // The usual picture. With several in the texture they take turns: the next one pushes the last one up in half a second.
+            half3 Usual(float2 uv, float2 dx, float2 dy)
+            {
+                if (_Rows < 1.5) return tex2Dgrad(_MainTex, uv, dx, dy).rgb;
+                float turn = _Time.y / max(_Hold, 1), row = floor(turn), y = uv.y - InOut(saturate((frac(turn) - 1) * max(_Hold, 1) / 0.5 + 1));
+                if (y < 0) { y += 1; row += 1; }
+                row -= _Rows * floor(row / _Rows);
+                float edge = min(abs(dx.y) + abs(dy.y) + 0.004, 0.5); y = clamp(y, edge, 1 - edge);   // nothing of the neighbours in the texture
+                return tex2Dgrad(_MainTex, float2(uv.x, 1 - (row + 1 - y) / _Rows), dx * float2(1, 1 / _Rows), dy * float2(1, 1 / _Rows)).rgb;
+            }
+
             half3 Picture(float2 uv, float2 dx, float2 dy, int what, float t, int team)
             {
                 Spot s; s.p = float2(frac(uv.x) * 16, uv.y); s.dx = dx * float2(16, 1); s.dy = dy * float2(16, 1); s.w = max(length(s.dx) + length(s.dy), 1e-4) * 0.7;
@@ -212,7 +225,7 @@ Shader "VVBC/Stadium/Led Band"
                 half3 c = 0;
                 if (e.a < 1)
                 {
-                    float run = frac(_Scroll * _Time.y); half3 m = tex2Dgrad(_MainTex, float2(uv.x + run, uv.y), dx, dy).rgb;
+                    float run = frac(_Scroll * _Time.y); half3 m = Usual(float2(uv.x + run, uv.y), dx, dy);
                     c = _Emission * (_Band < 0.5 ? Linear(lerp(lerp(Glow(s, -16 * run, Seen(1, TEAM_BAND_DARK), Seen(1, TEAM_BAND_PEAK)), 1, m.r), Seen(1, TEAM_BAND_WORD), m.g)) : m);
                 }
                 return e.a > 0 ? lerp(c, Linear(e.rgb) * _EventEmission, e.a) : c;
