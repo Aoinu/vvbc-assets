@@ -14,6 +14,7 @@
 - `BallparkStadium`: the band under the balcony is one pale strip (`Stadium_BandWall`) with the names of the advertisers in navy blue (`TX_BandAd_01` to `08`).
 - `BallparkStadium`: sixteen new spectators in the first rows near the field, in all crowd settings.
 - Declare the Mochie shaders (`com.mochie.shaders`) as a VPM dependency. Ballpark and Bullpen materials use them.
+- Crowd, organ and umpire call sounds are loaded with the scene (`Preload Audio Data` on), so their first playback no longer stops the main thread (Aoinu/vvbc#126).
 
 ## [0.0.1]
 
