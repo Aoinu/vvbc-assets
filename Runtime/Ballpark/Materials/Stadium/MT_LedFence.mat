@@ -34,10 +34,12 @@ Material:
     m_Ints: []
     m_Floats:
     - _Band: 1
-    - _Emission: 1
+    - _Emission: 0.8
     - _EventEmission: 1
     - _Gloss: 0.25
-    - _Scroll: 0.03
+    - _Hold: 8
+    - _Rows: 8
+    - _Scroll: 0
     m_Colors:
     - _LedCount: {r: 2048, g: 128, b: 0, a: 0}
   m_BuildTextureStacks: []

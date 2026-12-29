@@ -10,7 +10,7 @@ Shader "VVBC/Stadium/Display"
         _Steps ("Scroll steps (0 = smooth)", Float) = 0
         _LedCount ("LED dots over the picture (x, y), 0 = none", Vector) = (0, 0, 0, 0)
         _Gloss ("Reflection of the front", Range(0, 1)) = 0.25
-        [Toggle] _AlphaClip ("Transparent ground (blend values as in MT_FenceAd_01)", Float) = 0
+        [Toggle] _AlphaClip ("Transparent ground (blend values as in MT_OutfieldAd_L1)", Float) = 0
         _Src ("Source blend (1 = solid, 5 = alpha)", Float) = 1
         _Dst ("Target blend (0 = solid, 10 = 1 - alpha)", Float) = 0
         _ZWrite ("Depth write (1 = solid, 0 = transparent ground)", Float) = 1
