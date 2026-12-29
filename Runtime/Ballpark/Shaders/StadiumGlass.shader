@@ -26,7 +26,7 @@ Shader "VVBC/Stadium/Glass"
             {
                 v2f o;
                 UNITY_SETUP_INSTANCE_ID(v); UNITY_INITIALIZE_OUTPUT(v2f, o); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.pos = UnityObjectToClipPos(v.vertex); o.world = mul(unity_ObjectToWorld, v.vertex).xyz; o.normal = UnityObjectToWorldNormal(v.normal);
+                o.world = mul(unity_ObjectToWorld, v.vertex).xyz; o.pos = mul(UNITY_MATRIX_P, float4(UnityWorldToViewPos(o.world), 1)); /* exact depth far from the origin (clubhouse) */ o.normal = UnityObjectToWorldNormal(v.normal);
                 return o;
             }
             half4 frag(v2f i) : SV_Target
