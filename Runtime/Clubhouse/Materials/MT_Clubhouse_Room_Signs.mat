@@ -41,6 +41,7 @@ Material:
     - _BumpScale: 0.9
     - _LightRange: 4
     - _Metallic: 0
+    - _Offset: -4
     - _Reflection: 1
     - _Smoothness: 1
     m_Colors:

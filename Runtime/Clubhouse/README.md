@@ -23,6 +23,7 @@
 ## シェーダとテクスチャ
 
 - `VVBC/Clubhouse/Lit`：第2UVの `TX_Clubhouse_Light_Room` / `_Light_Props` を光として掛ける。値は 光 ÷ 4 をsRGBで保存。頂点カラーは色合い、アルファは滑らかさの倍率。全体の明るさは各マテリアルの `_Brightness` で変えられる。
+- 部屋はシーンの原点から1 km以上離して置く想定なので、使うシェーダはビュー座標を経由して位置を計算する。`UnityObjectToClipPos` のままだと、OpenGL ES（Android）で奥行きが数cm狂い、奥の黒い面が手前に出る。
 - 画面とネームプレートは `VVBC/Stadium/Display`、冷蔵庫の扉は `VVBC/Stadium/Glass`。
 - ロッカーは、1台分の焼き込みを共有する。
 - `TX_Clubhouse_Display`：ネームプレート42枚（1枚 512 × 93 px、4列。すべて空欄）、天井モニター、ライトボックス、扉の型板ガラス。名前を入れるときは、この画像の各枠に描く。実寸は 0.30 × 0.055 m。

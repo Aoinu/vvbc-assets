@@ -14,6 +14,7 @@ Shader "VVBC/Clubhouse/Lit"
         [NoScaleOffset] _LightTex ("Baked light (second UV set)", 2D) = "white" {}
         _LightRange ("Range of the baked light", Float) = 4
         _Brightness ("Brightness", Range(0, 3)) = 1
+        _Offset ("Depth offset (signs: a millimetre in front of what holds them)", Float) = 0
     }
     SubShader
     {
@@ -21,6 +22,7 @@ Shader "VVBC/Clubhouse/Lit"
         Pass
         {
             Tags { "LightMode" = "ForwardBase" }
+            Offset [_Offset], [_Offset]
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
@@ -47,8 +49,10 @@ Shader "VVBC/Clubhouse/Lit"
             {
                 v2f o;
                 UNITY_SETUP_INSTANCE_ID(v); UNITY_INITIALIZE_OUTPUT(v2f, o); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.pos = UnityObjectToClipPos(v.vertex);
                 o.world = mul(unity_ObjectToWorld, v.vertex).xyz;
+                // Through view space, so that the depth of far-off surfaces stays exact: a scene keeps this room a long way from its
+                // origin, and there UnityObjectToClipPos is centimetres off in depth on OpenGL ES (surfaces behind show through).
+                o.pos = mul(UNITY_MATRIX_P, float4(UnityWorldToViewPos(o.world), 1));
                 o.uv = float4(TRANSFORM_TEX(v.uv, _MainTex), v.uv2);
                 o.normal = UnityObjectToWorldNormal(v.normal);
                 o.tangent = half4(UnityObjectToWorldDir(v.tangent.xyz), v.tangent.w * unity_WorldTransformParams.w);
