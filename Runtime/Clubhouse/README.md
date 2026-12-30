@@ -36,7 +36,7 @@
 | 設備 | 合わせた内容 | 根拠 |
 |---|---|---|
 | 避難口誘導灯 | シンボルの形と比率は告示の別図第1、緑は別図第4の範囲内（xy 0.268, 0.486）。B級で表示面200 mm角、本体 218 × 241 × 48 mm、下端の高さ2.19 m。避難口であるフィールド側の扉だけに付ける | [誘導灯及び誘導標識の基準（平成11年消防庁告示第2号）](https://www.fdma.go.jp/laws/kokuji/assets/h11_kokuji2.pdf)、[東京消防庁の設置基準（下端1.5〜2.5 m）](https://www.tfd.metro.tokyo.lg.jp/content/000099589.pdf)、[パナソニック FA20318C の寸法図](https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/image/preview/doc/FA20318CLE1HINAN.pdf) |
-| 消火器 | 標識は赤地に白文字、24 × 8 cm。文字は英語（FIRE EXTINGUISHER）。箱は10型1本用 235 × 600 × 170 mm | [大阪市の標識の基準](https://www.city.osaka.lg.jp/shobo/cmsfiles/contents/0000350/350878/hyousiki.pdf)、[消火器格納箱の図面](https://www.ipros.com/en/product/detail/2001512180/) |
+| 消火器 | 標識は赤地に白文字、24 × 8 cm。箱は10型1本用 235 × 600 × 170 mm | [大阪市の標識の基準](https://www.city.osaka.lg.jp/shobo/cmsfiles/contents/0000350/350878/hyousiki.pdf)、[消火器格納箱の図面](https://www.ipros.com/en/product/detail/2001512180/) |
 | 扉と枠 | 扉厚40 mm、枠見込112 mm、ステンレス製の沓摺1.5 mm | [日本サッシ協会の鋼製建具の積算資料（扉厚40、枠見込100、沓摺1.5を基準とする）](https://www.jsma.or.jp/Portals/0/images/sikaku/sekisan/steel_sashikae202606.pdf) |
 | 押し棒（フィールド側） | 中心の高さ1,006 mm、中央ケース 203 × 70 × 60 mm、機構ケース 57 × 57 mm、出 97 mm | [Von Duprin 98/99 の仕様表](https://cdn.shopify.com/s/files/1/0562/3493/4478/files/Von_Duprin_98.99.pdf) |
 | 天井カセット空調 | パネル950 mm角、天井からの出35 mm、吹出口 500 × 83 mm、吸込口597 mm角 | [三菱電機 PLP-P160BWH7 の外形図](https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/PAC_SN/plp-p160bwh7_0_sn.pdf) |
