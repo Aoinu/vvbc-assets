@@ -10,7 +10,7 @@ Shader "VVBC/Stadium/Display"
         _Steps ("Scroll steps (0 = smooth)", Float) = 0
         _LedCount ("LED dots over the picture (x, y), 0 = none", Vector) = (0, 0, 0, 0)
         _Gloss ("Reflection of the front", Range(0, 1)) = 0.25
-        [Toggle] _AlphaClip ("Transparent ground (blend values as in MT_FenceAd_01)", Float) = 0
+        [Toggle] _AlphaClip ("Transparent ground (blend values as in MT_OutfieldAd_L1)", Float) = 0
         _Src ("Source blend (1 = solid, 5 = alpha)", Float) = 1
         _Dst ("Target blend (0 = solid, 10 = 1 - alpha)", Float) = 0
         _ZWrite ("Depth write (1 = solid, 0 = transparent ground)", Float) = 1
@@ -44,7 +44,7 @@ Shader "VVBC/Stadium/Display"
             {
                 v2f o;
                 UNITY_SETUP_INSTANCE_ID(v); UNITY_INITIALIZE_OUTPUT(v2f, o); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.pos = UnityObjectToClipPos(v.vertex); o.world = mul(unity_ObjectToWorld, v.vertex).xyz; o.normal = UnityObjectToWorldNormal(v.normal);
+                o.world = mul(unity_ObjectToWorld, v.vertex).xyz; o.pos = mul(UNITY_MATRIX_P, float4(UnityWorldToViewPos(o.world), 1)); /* exact depth far from the origin (clubhouse) */ o.normal = UnityObjectToWorldNormal(v.normal);
                 float2 s = _Scroll.xy * _Time.y;
                 if (_Steps > 0) s = floor(s * _Steps) / _Steps;
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex) + frac(s);

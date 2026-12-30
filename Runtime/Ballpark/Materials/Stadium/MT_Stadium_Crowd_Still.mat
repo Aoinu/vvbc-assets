@@ -36,8 +36,12 @@ Material:
     - _Brightness: 1
     - _Occupancy: 0.82
     m_Colors:
-    - _HomeColor: {r: 0.955, g: 0.45, b: 0.12, a: 1}
-    - _HomeColor2: {r: 0.2, g: 0.185, b: 0.215, a: 1}
-    - _VisitorColor: {r: 0.13, g: 0.31, b: 0.74, a: 1}
-    - _VisitorColor2: {r: 0.955, g: 0.955, b: 0.97, a: 1}
+    - _HomeColor: {r: 0.9764706, g: 0.4666667, b: 0.03529412, a: 1}
+    - _HomeColor2: {r: 0.1176471, g: 0.1058824, b: 0.09803922, a: 1}
+    - _HomeDark: {r: 0.1176471, g: 0.1058824, b: 0.09803922, a: 1}
+    - _HomeDark2: {r: 0.9764706, g: 0.4666667, b: 0.03529412, a: 1}
+    - _VisitorColor: {r: 0, g: 0.2078431, b: 0.4823529, a: 1}
+    - _VisitorColor2: {r: 1, g: 1, b: 1, a: 1}
+    - _VisitorDark: {r: 0.05882353, g: 0.1058824, b: 0.2039216, a: 1}
+    - _VisitorDark2: {r: 0.5529412, g: 0.7215686, b: 1, a: 1}
   m_BuildTextureStacks: []

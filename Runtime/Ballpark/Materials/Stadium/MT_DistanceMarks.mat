@@ -33,14 +33,14 @@ Material:
     - _AlphaClip: 1
     - _Cull: 2
     - _Dst: 10
-    - _Emission: 0.75
+    - _Emission: 0.7
     - _Gloss: 0
     - _Offset: -1
     - _Src: 5
     - _Steps: 0
     - _ZWrite: 0
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0.94509804, g: 0.90980392, b: 0.84705882, a: 1}
     - _LedCount: {r: 0, g: 0, b: 0, a: 0}
     - _Scroll: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
