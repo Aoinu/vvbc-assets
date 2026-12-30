@@ -80,6 +80,7 @@ Shader "VVBC/Stadium/Crowd Far"
                 Dress d = Colours(s, q, q.cap ? KIND_CAP : KIND_HAIR, 0); o.hair = q.cap ? d.a : lerp(d.b, d.a, 0.8); // the hair under a cap belongs to the person and is part of the picture
                 d = Colours(s, q, q.shirt ? KIND_SHIRT : KIND_TOP, 0); o.cloth = d.a; o.cloth2 = d.b;
                 if (q.shirt) { o.cloth2 = s.team > 0.5 && d.dyed ? d.fill : d.a; if (!d.dyed) o.cloth = s.team > 0.5 ? (half3)WHITE_INK : lerp(WHITE_INK, d.a, 0.5); }
+                if (q.star >= 0 && s.team > 0.5 && d.dyed) { o.cloth = d.fill; o.cloth2 = d.a; } // the pictures of the characters mark a coloured shirt as B and what stands on it as G
                 return o;
             }
 
