@@ -48,8 +48,6 @@ Shader "VVBC/Stadium/Crowd Strip"
                 float3 eye = _WorldSpaceCameraPos;
             #endif
                 o.view = eye - mul(unity_ObjectToWorld, v.vertex).xyz; o.row = half4(UnityObjectToWorldNormal(v.normal), step(2, v.kind.x)); v.kind.x -= o.row.w * 2;
-                int stand = (int)(v.uv.y * (o.row.w > 0.5 ? 8 : 16)) / 2; // rows of the pictures: first-base side, third-base side, home supporters, visiting supporters
-                if (stand > 1) o.light.rgb *= TeamLight(stand == 2 ? StadiumTeamColor(1, TEAM_CLOTH, _HomeColor.rgb) : StadiumTeamColor(0, TEAM_CLOTH, _VisitorColor.rgb), length(o.view.xz), 0.55);
                 o.light.a = saturate(v.kind.x * 0.8 + max(_Excitement, saturate(_UdonStadiumExcitement))) * _Motion;
                 return o;
             }

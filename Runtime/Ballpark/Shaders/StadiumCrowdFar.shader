@@ -76,10 +76,11 @@ Shader "VVBC/Stadium/Crowd Far"
                 int cell = q.origin % 64 + ((q.origin / 64 * 5 + view) * FAR_POSES + pose) * 64;
                 if (q.star >= 0) cell = FAR_STARS + (q.star * 2 + up) * FAR_STAR + kFewAt[view].x + min(kFew[q.persona * FAR_POSES + pose], kFewAt[view].y - 1); // characters have a picture for some of the poses only
                 o.uv = (float2(cell % 64, cell / 64) + c) * FAR_CELL;
-                o.light = PersonLight(s, 1); o.team = Colours(s, q, KIND_TEAM, 0).a; if (s.team > 0.5) o.light *= TeamLight(o.team, away, s.deck < 3.5 ? 0.3 : 0.55);
+                o.light = PersonLight(s, 1); o.team = Colours(s, q, KIND_TEAM, 0).a;
                 Dress d = Colours(s, q, q.cap ? KIND_CAP : KIND_HAIR, 0); o.hair = q.cap ? d.a : lerp(d.b, d.a, 0.8); // the hair under a cap belongs to the person and is part of the picture
                 d = Colours(s, q, q.shirt ? KIND_SHIRT : KIND_TOP, 0); o.cloth = d.a; o.cloth2 = d.b;
                 if (q.shirt) { o.cloth2 = s.team > 0.5 && d.dyed ? d.fill : d.a; if (!d.dyed) o.cloth = s.team > 0.5 ? (half3)WHITE_INK : lerp(WHITE_INK, d.a, 0.5); }
+                if (q.star >= 0 && s.team > 0.5 && d.dyed) { o.cloth = d.fill; o.cloth2 = d.a; } // the pictures of the characters mark a coloured shirt as B and what stands on it as G
                 return o;
             }
 
