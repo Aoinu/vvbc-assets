@@ -1,5 +1,6 @@
-// Camera wells, bench bases and stairs of the dugouts. One material draws everything: a texture array holds the surfaces, the vertex
-// colour is the colour of the part and a texture on the second UV set holds the baked light, so the scene's lightmap is not used.
+// Camera wells, dugouts, the corridors behind them and the bullpen doors. One material draws everything: a texture array holds the
+// surfaces, the vertex colour is the colour of the part and a texture on the second UV set holds the baked light, so the scene's
+// lightmap is not used.
 // UV0: tiles of the surface. UV1: baked light. UV2: x = slice of the array, y = metallic. Colour: RGB = square root of the albedo,
 // A = smoothness factor / 2.
 Shader "VVBC/Stadium/Fittings"
@@ -31,9 +32,8 @@ Shader "VVBC/Stadium/Fittings"
             sampler2D _LightTex;
             half _LightRange, _Brightness, _NormalStrength, _Reflection;
 
-            // Slices with pictures (signs, faces of the electrical boxes): values above the colour of the part turn white.
-            #define FIRST_PICTURE 11.5
-            #define LAST_PICTURE 13.5
+            // Slices 12, 13, 16 and 17 are pictures (signs, faces of the electrical boxes): values above the colour of the part turn white.
+            #define IS_PICTURE(slice) (abs(abs((slice) - 14.5) - 2) < 1)
 
             struct appdata
             {
@@ -79,7 +79,7 @@ Shader "VVBC/Stadium/Fittings"
                 half3 light = tex2D(_LightTex, i.uv1).rgb * (_LightRange * _Brightness);
 
                 half detail = 2 * t.b * t.b;
-                half picture = i.surface.x > FIRST_PICTURE && i.surface.x < LAST_PICTURE;
+                half picture = IS_PICTURE(i.surface.x);
                 half3 albedo = i.color.rgb * lerp(detail, min(detail, 1), picture) + picture * max(detail - 1, 0) * 0.8;
                 half metallic = i.surface.y;
                 half smooth = saturate(t.a * i.color.a);
