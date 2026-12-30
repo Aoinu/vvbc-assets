@@ -38,7 +38,6 @@ Shader "VVBC/Stadium/Crowd Far"
             #include "StadiumCrowd.cginc"
 
             sampler2D _MaskTex; float _Still;
-            #define FAR_GAIN float2(1.09, 1.2) // sitting, standing: the pictures were taken mostly on the shaded side, with this a stand is as bright as with the 3D people
             struct appdata { float4 vertex : POSITION; float2 corner : TEXCOORD0; float2 slot : TEXCOORD1; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct v2p
             {
@@ -77,7 +76,7 @@ Shader "VVBC/Stadium/Crowd Far"
                 int cell = q.origin % 64 + ((q.origin / 64 * 5 + view) * FAR_POSES + pose) * 64;
                 if (q.star >= 0) cell = FAR_STARS + (q.star * 2 + up) * FAR_STAR + kFewAt[view].x + min(kFew[q.persona * FAR_POSES + pose], kFewAt[view].y - 1); // characters have a picture for some of the poses only
                 o.uv = (float2(cell % 64, cell / 64) + c) * FAR_CELL;
-                o.light = PersonLight(s, 1) * (up ? FAR_GAIN.y : FAR_GAIN.x); o.team = Colours(s, q, KIND_TEAM, 0).a;
+                o.light = PersonLight(s, 1); o.team = Colours(s, q, KIND_TEAM, 0).a;
                 Dress d = Colours(s, q, q.cap ? KIND_CAP : KIND_HAIR, 0); o.hair = q.cap ? d.a : lerp(d.b, d.a, 0.8); // the hair under a cap belongs to the person and is part of the picture
                 d = Colours(s, q, q.shirt ? KIND_SHIRT : KIND_TOP, 0); o.cloth = d.a; o.cloth2 = d.b;
                 if (q.shirt) { o.cloth2 = s.team > 0.5 && d.dyed ? d.fill : d.a; if (!d.dyed) o.cloth = s.team > 0.5 ? (half3)WHITE_INK : lerp(WHITE_INK, d.a, 0.5); }
