@@ -28,8 +28,8 @@
 
 - `VVBC/Clubhouse/Lit`：第2UVの `TX_TutorialRoom_Light_Room` / `_Light_Structure` を光として掛ける。値は 光 ÷ 4 をsRGBで保存。
 - `VVBC/TutorialRoom/Net`：網目をUV（メートル）から計算で描く。遠くでは網目を描かず、薄い膜にする。
-- `TX_TutorialRoom_Signs`：看板 4 枚、扉の表札、避難口誘導灯。看板は日本語・英語・韓国語を並べて書いてある。
+- `TX_TutorialRoom_Signs`：看板 4 枚、扉の表札、避難口誘導灯。文字は英語だけ。
 - 木目、ゴム床、芝、土は `Clubhouse` と `Ballpark` のテクスチャを使う。
 
-文字は Noto Sans JP、Noto Sans KR、Barlow Condensed（いずれもOFL）で画像に描いた。フォントファイルは収録していない。
+文字は Barlow Condensed（OFL）で画像に描いた。フォントファイルは収録していない。
 ゲーム内に見える文字や絵に、開発プロジェクト名は入れない。
