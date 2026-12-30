@@ -38,6 +38,8 @@ Mochieの設定については [Standard Shader公式ドキュメント](https:/
 | 黄色の上端パッド | PadGold | Grain | 0.42 m | 約1,219 px/m |
 | ブルペン人工芝・練習マウンド | 既存の芝・土セット | 既存 | 0.72 / 0.62 m | 711 / 826 px/m |
 
+カメラ席の床、ベンチの基部、階段は `BallparkDugouts` に置き換えた。その模様と光は `Stadium/TX_Fittings_*` にあり、構成は [球場のREADME](../README.md) に書いてある。
+
 Poly Haven の [Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02)、[Painted Concrete](https://polyhaven.com/a/painted_concrete)、[Brown Leather](https://polyhaven.com/a/brown_leather) を使用。[CC0 1.0 による利用条件](https://polyhaven.com/license)を確認した。これら3素材の今回の加工は、アルベドの球場色への調整、粗さの調整、Unity用のSmoothnessへの反転。塗装壁は使い込まれた模様のコントラストを弱めた。革の素材はクッション表皮の細かいシボとして使用。
 
 取得元は [Poly Haven テクスチャの公開ミラー（固定リビジョン）](https://github.com/Papyszoo/CC0-Public-Domain-Textures/tree/84af0b4614c22c9028143da786fe6f9889bfee70/packs/polyhaven-textures/textures)。各素材の `_albedo.ktx2`、`_normal.ktx2`、`_roughness.ktx2` の9ファイルを取得し、Git blob SHAと取得バイトを照合して512 × 512の原寸でデコードした。
