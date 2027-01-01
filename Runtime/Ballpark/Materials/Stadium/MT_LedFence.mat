@@ -38,7 +38,7 @@ Material:
     - _EventEmission: 1
     - _Gloss: 0.25
     - _Hold: 8
-    - _Rows: 8
+    - _Rows: 9
     - _Scroll: 0
     m_Colors:
     - _LedCount: {r: 2048, g: 128, b: 0, a: 0}
